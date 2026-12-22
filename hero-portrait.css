@@ -1,0 +1,27 @@
+.pf-photo {
+  --pw: min(42vw, 58svh);
+}
+
+.pf-photo::before {
+  z-index: 1;
+  right: -12%;
+  left: -12%;
+  height: 25%;
+  bottom: -5%;
+  opacity: 0.75;
+  filter: blur(20px);
+  background:
+    radial-gradient(ellipse at 18% 72%, #ff8b22 0 16%, transparent 36%),
+    radial-gradient(ellipse at 50% 62%, #ff5a12 0 24%, transparent 46%),
+    radial-gradient(ellipse at 82% 72%, #ff8b22 0 17%, transparent 37%);
+}
+
+.pf-photo-img {
+  filter: drop-shadow(0 0 3px #ff8a36) drop-shadow(0 0 18px #ff5a14a6);
+}
+
+@media (width <= 900px) {
+  .pf-photo {
+    --pw: min(84vw, 56svh);
+  }
+}
