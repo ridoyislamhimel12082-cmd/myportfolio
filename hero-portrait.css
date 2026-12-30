@@ -1,5 +1,7 @@
 .pf-photo {
-  --pw: min(42vw, 58svh);
+  --pw: min(56vw, 72svh);
+  width: calc(var(--pw) * 1.12);
+  left: calc(50% - (var(--pw) * 1.12) / 2);
 }
 
 .pf-photo::before {
@@ -17,11 +19,32 @@
 }
 
 .pf-photo-img {
-  filter: drop-shadow(0 0 3px #ff8a36) drop-shadow(0 0 18px #ff5a14a6);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, #000d 94%, #0000 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, #000d 94%, #0000 100%);
+  filter:
+    brightness(0.94)
+    contrast(1.08)
+    saturate(0.88)
+    drop-shadow(0 0 3px #ff8a36)
+    drop-shadow(0 0 18px #ff5a14a6);
+}
+
+.pf-photo::after {
+  content: "";
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 18%, #ffffff08 0%, transparent 48%),
+    linear-gradient(to bottom, transparent 72%, #050505aa 100%);
+  mix-blend-mode: normal;
 }
 
 @media (width <= 900px) {
   .pf-photo {
-    --pw: min(84vw, 56svh);
+    --pw: min(96vw, 68svh);
+    width: calc(var(--pw) * 1.08);
+    left: calc(50% - (var(--pw) * 1.08) / 2);
   }
 }
